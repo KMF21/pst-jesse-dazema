@@ -16,7 +16,8 @@ export async function readerMeta(slug: string) {
   } catch (error) {
     console.error("[reader] meta failed:", error);
   }
-  cacheLife(meta ? "hours" : "minutes");
+  if (meta) cacheLife("hours");
+  else cacheLife("minutes");
   return meta;
 }
 
@@ -26,6 +27,7 @@ export async function readerPageUrl(slug: string, page: number) {
   cacheTag(`bookfile:${slug}`);
   const file = await getBookFile(slug);
   const url = file?.pages?.[page - 1]?.url ?? null;
-  cacheLife(url ? "hours" : "minutes");
+  if (url) cacheLife("hours");
+  else cacheLife("minutes");
   return url;
 }
