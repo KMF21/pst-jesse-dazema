@@ -16,7 +16,7 @@ export function BookCardItem({ book }: { book: BookCard }) {
         </span>
       )}
       <Link href={`/books/${book.slug}`} aria-label={book.title} className="block py-4">
-        <BookMockup cover={book.cover} title={book.title} author={fullName(book.author)} className="max-w-[11rem]" sizes="200px" />
+        <BookMockup cover={book.cover} coverSrc={book.coverSrc} title={book.title} author={fullName(book.author)} className="max-w-[11rem]" sizes="200px" />
       </Link>
 
       <h3 className="mt-6 text-xl">

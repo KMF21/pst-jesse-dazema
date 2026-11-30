@@ -75,7 +75,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             </div>
           </Reveal>
           <Reveal delay={0.15}>
-            <BookMockup cover={book.cover} title={book.title} author={author} priority />
+            <BookMockup cover={book.cover} coverSrc={book.coverSrc} title={book.title} author={author} priority />
           </Reveal>
         </div>
       </section>
