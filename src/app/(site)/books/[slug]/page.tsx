@@ -11,6 +11,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { getBook, getBooks } from "@/lib/data";
 import { fullName, youtubeId } from "@/lib/utils";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { urlFor } from "@/sanity/image";
 
 export async function generateStaticParams() {
@@ -26,7 +27,12 @@ export async function generateMetadata({ params }: PageProps<"/books/[slug]">): 
   return {
     title: book.title,
     description: book.summary,
-    openGraph: { title: book.title, description: book.summary, images: image ? [{ url: image, width: 1200, height: 630 }] : undefined },
+    openGraph: {
+      title: book.title,
+      description: book.summary,
+      images: [image ? { url: image, width: 1200, height: 630, alt: book.title } : DEFAULT_OG_IMAGE],
+    },
+    twitter: { card: "summary_large_image", images: [image ?? DEFAULT_OG_IMAGE.url] },
   };
 }
 

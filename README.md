@@ -32,6 +32,15 @@ npm run dev                  # http://localhost:3000 — Studio at /studio
    - set the webhook URL to `https://<domain>/api/paystack/webhook`
 4. Add all variables from `.env.example` to Vercel, including `NEXT_PUBLIC_SITE_URL` set to the live URL.
 
+## Starter content
+Creates site settings, both authors (bios and portraits), the three books and the FAQs from `content/starter.json`:
+```bash
+npm run seed            # creates anything missing; never overwrites Studio edits
+npm run seed -- --dry   # preview only
+npm run seed -- --force # reset the starter entries to the JSON versions
+```
+Until the Studio has content, the site shows the same starter content as a fallback.
+
 ## Adding a book
 1. In the Studio **Content** workspace, create the book (cover, summary, highlights, donation amounts) and publish it.
 2. Upload the PDF and generate the reader pages:

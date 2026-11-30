@@ -1,0 +1,82 @@
+{
+  "settings": {
+    "siteTitle": "Pst. Jesse Dazema",
+    "seoDescription": "Books and messages by Pst. Jesse Dazema and Dcns. Lucy Jesse Dazema. Read every book free online.",
+    "heroEyebrow": "Author · Pastor · Teacher",
+    "heroHeading": "Words that build faith, families and leaders",
+    "heroText": "Explore the books of Pst. Jesse Dazema and Dcns. Lucy Jesse Dazema. Read every book free online, or keep the PDF with a voluntary donation.",
+    "stats": [
+      { "value": "4", "label": "Books" },
+      { "value": "—", "label": "Years in ministry" },
+      { "value": "3", "label": "Featured messages" }
+    ],
+    "specialPoints": [
+      { "icon": "book", "title": "Rooted in Scripture", "text": "Every page points back to the Word of God as the foundation for faith and daily living." },
+      { "icon": "sprout", "title": "Practical for daily life", "text": "Clear, practical teaching you can put to work in your prayer life, home and calling." },
+      { "icon": "heart", "title": "Written from experience", "text": "Lessons drawn from years of pastoral ministry and a life of prayer." }
+    ],
+    "whatsappNumber": "2348163910146",
+    "location": "Jalingo, Taraba State, Nigeria",
+    "socials": [{ "platform": "Facebook", "url": "https://www.facebook.com/dazema.jesse/" }]
+  },
+  "authors": [
+    {
+      "slug": "jesse-dazema",
+      "name": "Jesse Dazema",
+      "honorific": "Pst.",
+      "role": "primary",
+      "tagline": "State Pastor, Living Faith Church, Taraba State",
+      "portrait": "public/images/jesse-dazema.jpg",
+      "shortBio": "Pst. Jesse Dazema is the State Pastor of Living Faith Church (Winners Chapel), Taraba State. A teacher of the Word with a deep burden for prayer, he is the author of Praying Everywhere, Daily Upbeat for Living and Knowing How Prayer Works.",
+      "bio": [
+        "Pst. Jesse Dazema serves with Living Faith Church Worldwide (Winners Chapel) in Jalingo, Taraba State, Nigeria, where he leads services including the Covenant Day of Favour and Monthly Anointing Service and the Jalingo Healing and Deliverance Crusade.",
+        "A teacher of the Word with a deep burden for prayer, he is the author of devotional and prayer books including Praying Everywhere, Daily Upbeat for Living and Knowing How Prayer Works, which is also available in French. He is married to Dcns. Lucy Jesse Dazema."
+      ],
+      "infoGrid": [
+        { "label": "Church", "value": "Living Faith Church (Winners Chapel)" },
+        { "label": "Role", "value": "State Pastor, Taraba" },
+        { "label": "Location", "value": "Jalingo, Taraba State" },
+        { "label": "Focus", "value": "Prayer & the Word" }
+      ],
+      "socials": [{ "platform": "Facebook", "url": "https://www.facebook.com/dazema.jesse/" }]
+    },
+    {
+      "slug": "lucy-jesse-dazema",
+      "name": "Lucy Jesse Dazema",
+      "honorific": "Dcns.",
+      "role": "featured",
+      "tagline": "Deaconess · Author",
+      "portrait": "public/images/lucy-dazema.jpg",
+      "shortBio": "Dcns. Lucy Jesse Dazema is a minister, author and the wife of Pst. Jesse Dazema. She serves alongside him at Living Faith Church in Jalingo, Taraba State.",
+      "bio": [
+        "Dcns. Lucy Jesse Dazema is a minister, author and the wife of Pst. Jesse Dazema. She serves alongside him at Living Faith Church in Jalingo, Taraba State, where the congregation fondly calls her \"Mummy.\"",
+        "In October 2026 she launched her book, and she continues to encourage believers through testimonies and teachings shared at church gatherings and online."
+      ],
+      "infoGrid": [],
+      "socials": []
+    }
+  ],
+  "books": [
+    { "slug": "praying-everywhere", "title": "Praying Everywhere", "author": "jesse-dazema", "topic": "Prayer", "featured": true, "order": 1 },
+    { "slug": "daily-upbeat-for-living", "title": "Daily Upbeat for Living", "author": "jesse-dazema", "topic": "Devotional", "order": 2 },
+    { "slug": "knowing-how-prayer-works", "title": "Knowing How Prayer Works", "author": "jesse-dazema", "topic": "Prayer", "order": 3 }
+  ],
+  "faqs": [
+    {
+      "question": "Can I read a book without paying?",
+      "answer": "Yes. Every book can be read in full, free, right here on the site — no sign-up needed."
+    },
+    {
+      "question": "How much do I need to give to download a book?",
+      "answer": "Whatever is on your heart — you choose the amount. Your donation supports the ministry and gives you the PDF to keep and read offline."
+    },
+    {
+      "question": "Is my payment secure?",
+      "answer": "Payments are processed by Paystack. Your card details never touch this website."
+    },
+    {
+      "question": "I lost my download link. What do I do?",
+      "answer": "After paying you land on your personal download page — bookmark it. You can download up to 3 times within 72 hours. If you run into trouble, contact us with your payment reference."
+    }
+  ]
+}

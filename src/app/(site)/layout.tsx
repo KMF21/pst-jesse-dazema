@@ -5,6 +5,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { getSettings } from "@/lib/data";
 import { siteUrl } from "@/sanity/env";
 import { SanityLive } from "@/sanity/live";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -15,7 +16,8 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       s.seoDescription ||
       "Books and messages by Pst. Jesse Dazema and Dcns. Lucy Dazema. Read the opening chapters free and download the full books with a donation.",
-    openGraph: { type: "website", siteName: title },
+    openGraph: { type: "website", siteName: title, images: [DEFAULT_OG_IMAGE] },
+    twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
   };
 }
 

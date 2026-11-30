@@ -1,3 +1,4 @@
+import { PortableText } from "next-sanity";
 import Image from "next/image";
 import { UserRound } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -43,6 +44,18 @@ function Portrait({ author, className }: { author: Author; className?: string })
   );
 }
 
+/** Full bio when entered in the Studio, otherwise the short bio. */
+function Bio({ author, className }: { author: Author; className?: string }) {
+  if (author.bio?.length) {
+    return (
+      <div className={cn("space-y-4", className)}>
+        <PortableText value={author.bio as never} />
+      </div>
+    );
+  }
+  return author.shortBio ? <p className={className}>{author.shortBio}</p> : null;
+}
+
 export function About({ pastor, wife }: { pastor?: Author; wife?: Author }) {
   return (
     <section id="about" className="scroll-mt-24 bg-cream py-20 md:py-28">
@@ -58,7 +71,7 @@ export function About({ pastor, wife }: { pastor?: Author; wife?: Author }) {
               <p className="font-heading text-sm font-semibold tracking-[0.18em] text-accent uppercase">About the author</p>
               <h3 className="mt-2 text-3xl md:text-4xl">{fullName(pastor)}</h3>
               {pastor.tagline && <p className="mt-2 font-heading text-lg text-brown-light italic">{pastor.tagline}</p>}
-              {pastor.shortBio && <p className="mt-5">{pastor.shortBio}</p>}
+              <Bio author={pastor} className="mt-5" />
 
               {!!pastor.infoGrid?.length && (
                 <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 rounded-card bg-paper p-6 shadow-card">
@@ -82,7 +95,7 @@ export function About({ pastor, wife }: { pastor?: Author; wife?: Author }) {
                 <p className="font-heading text-sm font-semibold tracking-[0.18em] text-accent uppercase">Also an author</p>
                 <h3 className="mt-2 text-2xl md:text-3xl">{fullName(wife)}</h3>
                 {wife.tagline && <p className="mt-1 font-heading text-brown-light italic">{wife.tagline}</p>}
-                {wife.shortBio && <p className="mt-4">{wife.shortBio}</p>}
+                <Bio author={wife} className="mt-4" />
                 <SocialIcons links={wife.socials} className="mt-5" />
               </div>
               <Portrait author={wife} className="mx-auto w-full max-w-[16rem] md:order-2" />

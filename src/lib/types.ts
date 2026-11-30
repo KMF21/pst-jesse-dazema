@@ -44,6 +44,7 @@ export type Author = AuthorRef & {
   _id: string;
   tagline?: string;
   shortBio?: string;
+  bio?: unknown[];
   portrait?: SanityImage;
   /** Local fallback photo (public/images) used until a portrait is uploaded in the Studio. */
   portraitSrc?: string;
