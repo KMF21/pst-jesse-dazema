@@ -8,7 +8,9 @@ import { cn, fullName } from "@/lib/utils";
 import { urlFor } from "@/sanity/image";
 
 function Portrait({ author, className }: { author: Author; className?: string }) {
-  const src = author.portrait?.asset ? urlFor(author.portrait).width(900).height(1050).fit("crop").url() : null;
+  const src = author.portrait?.asset
+    ? urlFor(author.portrait).width(900).height(1050).fit("crop").url()
+    : (author.portraitSrc ?? null);
   const signature = author.signature?.asset ? urlFor(author.signature).width(400).url() : null;
 
   return (
