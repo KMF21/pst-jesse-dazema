@@ -2,7 +2,8 @@
 
 /*
  * Design tokens — drawn from the approved references:
- * warm cream backgrounds, orange accent, brown slab-serif headings, serif body.
+ * warm cream backgrounds, orange accent, brown headings.
+ * Fonts from reference B (EasyFolio): Quicksand headings, Roboto body, Open Sans nav.
  */
 @theme {
   --color-cream: #faf0e8;
@@ -17,8 +18,9 @@
   --color-muted: #6f655d;
   --color-line: #ecdfd4;
 
-  --font-heading: "Roboto Slab Variable", Georgia, serif;
-  --font-body: "Merriweather Variable", Georgia, serif;
+  --font-heading: "Quicksand Variable", system-ui, sans-serif;
+  --font-body: "Roboto Variable", system-ui, sans-serif;
+  --font-nav: "Open Sans Variable", system-ui, sans-serif;
 
   --radius-card: 1rem;
   --shadow-card: 0 8px 30px -12px rgb(90 70 50 / 0.18);

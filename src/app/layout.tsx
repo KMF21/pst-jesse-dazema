@@ -1,5 +1,6 @@
-import "@fontsource-variable/roboto-slab";
-import "@fontsource-variable/merriweather";
+import "@fontsource-variable/quicksand";
+import "@fontsource-variable/roboto";
+import "@fontsource-variable/open-sans";
 import "./globals.css";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

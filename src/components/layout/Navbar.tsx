@@ -51,7 +51,7 @@ export function Navbar({ brand, socials }: { brand: string; socials?: SocialLink
         <ul className="hidden items-center gap-8 lg:flex">
           {NAV.map((item) => (
             <li key={item.href}>
-              <Link href={item.href} className="font-heading text-[0.95rem] text-ink transition-colors hover:text-accent">
+              <Link href={item.href} className="font-nav text-[0.95rem] text-ink transition-colors hover:text-accent">
                 {item.label}
               </Link>
             </li>
@@ -89,7 +89,7 @@ export function Navbar({ brand, socials }: { brand: string; socials?: SocialLink
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-3 py-3 font-heading text-lg text-ink hover:bg-cream"
+                    className="block rounded-xl px-3 py-3 font-nav text-lg text-ink hover:bg-cream"
                   >
                     {item.label}
                   </Link>
