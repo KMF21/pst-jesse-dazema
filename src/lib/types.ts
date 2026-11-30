@@ -37,6 +37,8 @@ export type BookCard = {
   isFree?: boolean;
   featured?: boolean;
   cover?: SanityImage;
+  /** Local fallback cover (public/), used until a cover is uploaded in the Studio. */
+  coverSrc?: string;
   author?: AuthorRef;
 };
 

@@ -6,18 +6,44 @@
     "heroHeading": "Words that build faith, families and leaders",
     "heroText": "Explore the books of Pst. Jesse Dazema and Dcns. Lucy Jesse Dazema. Read every book free online, or keep the PDF with a voluntary donation.",
     "stats": [
-      { "value": "4", "label": "Books" },
-      { "value": "—", "label": "Years in ministry" },
-      { "value": "3", "label": "Featured messages" }
+      {
+        "value": "4",
+        "label": "Books"
+      },
+      {
+        "value": "—",
+        "label": "Years in ministry"
+      },
+      {
+        "value": "3",
+        "label": "Featured messages"
+      }
     ],
     "specialPoints": [
-      { "icon": "book", "title": "Rooted in Scripture", "text": "Every page points back to the Word of God as the foundation for faith and daily living." },
-      { "icon": "sprout", "title": "Practical for daily life", "text": "Clear, practical teaching you can put to work in your prayer life, home and calling." },
-      { "icon": "heart", "title": "Written from experience", "text": "Lessons drawn from years of pastoral ministry and a life of prayer." }
+      {
+        "icon": "book",
+        "title": "Rooted in Scripture",
+        "text": "Every page points back to the Word of God as the foundation for faith and daily living."
+      },
+      {
+        "icon": "sprout",
+        "title": "Practical for daily life",
+        "text": "Clear, practical teaching you can put to work in your prayer life, home and calling."
+      },
+      {
+        "icon": "heart",
+        "title": "Written from experience",
+        "text": "Lessons drawn from years of pastoral ministry and a life of prayer."
+      }
     ],
     "whatsappNumber": "2348062103366",
     "location": "Jalingo, Taraba State, Nigeria",
-    "socials": [{ "platform": "Facebook", "url": "https://www.facebook.com/dazema.jesse/" }]
+    "socials": [
+      {
+        "platform": "Facebook",
+        "url": "https://www.facebook.com/dazema.jesse/"
+      }
+    ]
   },
   "authors": [
     {
@@ -33,12 +59,29 @@
         "A teacher of the Word with a deep burden for prayer, he is the author of devotional and prayer books including Praying Everywhere, Daily Upbeat for Living and Knowing How Prayer Works, which is also available in French. He is married to Dcns. Lucy Jesse Dazema."
       ],
       "infoGrid": [
-        { "label": "Church", "value": "Living Faith Church (Winners Chapel)" },
-        { "label": "Role", "value": "State Pastor, Taraba" },
-        { "label": "Location", "value": "Jalingo, Taraba State" },
-        { "label": "Focus", "value": "Prayer & the Word" }
+        {
+          "label": "Church",
+          "value": "Living Faith Church (Winners Chapel)"
+        },
+        {
+          "label": "Role",
+          "value": "State Pastor, Taraba"
+        },
+        {
+          "label": "Location",
+          "value": "Jalingo, Taraba State"
+        },
+        {
+          "label": "Focus",
+          "value": "Prayer & the Word"
+        }
       ],
-      "socials": [{ "platform": "Facebook", "url": "https://www.facebook.com/dazema.jesse/" }]
+      "socials": [
+        {
+          "platform": "Facebook",
+          "url": "https://www.facebook.com/dazema.jesse/"
+        }
+      ]
     },
     {
       "slug": "lucy-jesse-dazema",
@@ -47,19 +90,105 @@
       "role": "featured",
       "tagline": "Deaconess · Author",
       "portrait": "public/images/lucy-dazema.jpg",
-      "shortBio": "Dcns. Lucy Jesse Dazema is a minister, author and the wife of Pst. Jesse Dazema. She serves alongside him at Living Faith Church in Jalingo, Taraba State.",
+      "shortBio": "Dcns. Lucy Jesse Dazema is a biochemist, minister in songs, teacher of the Gospel and author of Biblical Catalysts for Successful Living. She serves alongside her husband, Pst. Jesse Dazema, at Living Faith Church in Jalingo, Taraba State.",
       "bio": [
-        "Dcns. Lucy Jesse Dazema is a minister, author and the wife of Pst. Jesse Dazema. She serves alongside him at Living Faith Church in Jalingo, Taraba State, where the congregation fondly calls her \"Mummy.\"",
-        "In October 2026 she launched her book, and she continues to encourage believers through testimonies and teachings shared at church gatherings and online."
+        "Dcns. Lucy Jesse Dazema is a biochemist, a wife, a mother, a minister in songs and a teacher of the Gospel of Jesus Christ. She serves alongside her husband, Pst. Jesse Dazema, at Living Faith Church in Jalingo, Taraba State, where the congregation fondly calls her \"Mummy.\"",
+        "In October 2026 she launched her book, Biblical Catalysts for Successful Living, and she continues to encourage believers through testimonies and teachings shared at church gatherings and online."
       ],
       "infoGrid": [],
       "socials": []
     }
   ],
   "books": [
-    { "slug": "praying-everywhere", "title": "Praying Everywhere", "author": "jesse-dazema", "topic": "Prayer", "featured": true, "order": 1 },
-    { "slug": "daily-upbeat-for-living", "title": "Daily Upbeat for Living", "author": "jesse-dazema", "topic": "Devotional", "order": 2 },
-    { "slug": "knowing-how-prayer-works", "title": "Knowing How Prayer Works", "author": "jesse-dazema", "topic": "Prayer", "order": 3 }
+    {
+      "slug": "praying-everywhere",
+      "title": "Praying Everywhere",
+      "author": "jesse-dazema",
+      "topic": "Prayer",
+      "featured": true,
+      "order": 1,
+      "subtitle": "Instituting a Prayer Legacy",
+      "yearPublished": 2024,
+      "pageCount": 53,
+      "cover": "public/images/covers/praying-everywhere-cover.jpg",
+      "summary": "Prayer is the unbroken link that keeps us connected to our Source. Nine short chapters, each opened by a true story, show how to make prayer a way of life.",
+      "description": [
+        "Prayer is the unbroken link that keeps us connected to our Source. Just as a fish cannot survive long outside water, we cannot be effective without constant fellowship with our Maker.",
+        "Through nine short chapters, each opened by a true story, Praying Everywhere shows how to make prayer a way of life: at home, at work, on the road and in every season."
+      ],
+      "highlights": [
+        "Why prayer is a lifeline, not an occasional exercise",
+        "Praying with your children, and leaving a prayer legacy",
+        "The kinds of prayer, and praying from the heart",
+        "Becoming a house of prayer for all nations"
+      ]
+    },
+    {
+      "slug": "daily-upbeat-for-living",
+      "title": "Daily Upbeat for Living",
+      "author": "jesse-dazema",
+      "topic": "Devotional",
+      "order": 2,
+      "subtitle": "Turning Your Allotted Time on Earth into Paradise",
+      "yearPublished": 2024,
+      "pageCount": 64,
+      "cover": "public/images/covers/daily-upbeat-for-living-cover.jpg",
+      "summary": "Living should be an upbeat, a daily upbeat. Eighteen short chapters turn the core issues of daily life into habits that make every day count.",
+      "description": [
+        "Living should be an upbeat, a daily upbeat. In eighteen short chapters, each paired with a real-life story, Daily Upbeat for Living takes on the core issues of daily life and turns them into habits and systems that make every day count.",
+        "It is the first release in a life-adventure series."
+      ],
+      "highlights": [
+        "Beginning well, and making the most of today",
+        "Asking, rewards and making life's transitions",
+        "Fighting distractions and stretching beyond your limits",
+        "Finishing strong, and living with a forever consciousness"
+      ]
+    },
+    {
+      "slug": "knowing-how-prayer-works",
+      "title": "Knowing How Prayer Works",
+      "author": "jesse-dazema",
+      "topic": "Prayer",
+      "order": 3,
+      "yearPublished": 2024,
+      "pageCount": 92,
+      "cover": "public/images/covers/knowing-how-prayer-works-cover.jpg",
+      "summary": "We may stumble on results in prayer, but it is far better to know how prayer works. Twenty-six chapters of teaching and testimony make prayer simple and practical.",
+      "description": [
+        "We may stumble on results in prayer, but it is far better to know how prayer works. Across 26 chapters of teaching and testimony, Pst. Jesse makes prayer simple and practical for everyone who genuinely wants to pray and see results.",
+        "Also published in French as Comprendre Comment Fonctionne la Prière."
+      ],
+      "highlights": [
+        "Seeing results in prayer, and taking it to a whole new level",
+        "Praying in tongues, and prayer with fasting",
+        "Removing hindrances to answered prayer",
+        "Praying without ceasing: what prayer can and cannot do"
+      ]
+    },
+    {
+      "slug": "biblical-catalysts-for-successful-living",
+      "title": "Biblical Catalysts for Successful Living",
+      "subtitle": "One Positive Action Every Day. Extraordinary Results.",
+      "author": "lucy-jesse-dazema",
+      "topic": "Christian Living",
+      "featured": true,
+      "order": 4,
+      "yearPublished": 2026,
+      "pageCount": 61,
+      "cover": "public/images/covers/biblical-catalysts-for-successful-living-cover.jpg",
+      "summary": "Thirteen biblical catalysts, drawn from Dcns. Lucy’s own journey, that move a life from struggle to success: one positive action every day.",
+      "description": [
+        "There are things you must know about certain areas of life, and until you know them, life in those areas remains a struggle.",
+        "Drawn from her own journey, Dcns. Lucy shares thirteen biblical catalysts (knowledge, mindset, words, motives and more) that move a life from struggle to success. It is more than a book; it is a manual for the way forward and the way upward."
+      ],
+      "highlights": [
+        "The strength of knowledge, and why you can't lead yourself",
+        "Your mindset and your words: what you see and what you say",
+        "Motives, dedication, and the danger of “self”",
+        "The Word, testimonies, and knowing you are not ordinary"
+      ]
+    }
   ],
   "faqs": [
     {

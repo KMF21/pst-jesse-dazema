@@ -1,4 +1,11 @@
-import { placeholderAuthors, placeholderBooks, placeholderFaqs, placeholderSettings } from "@/lib/placeholders";
+import {
+  placeholderAuthors,
+  placeholderBooks,
+  placeholderFaqs,
+  placeholderSettings,
+  starterBookContent,
+  starterCover,
+} from "@/lib/placeholders";
 import type { Author, BookCard, BookDetail, Faq, Message, SiteSettings } from "@/lib/types";
 import { fetchPublished } from "@/sanity/live";
 import {
@@ -25,7 +32,9 @@ export async function getSettings(): Promise<NonNullable<SiteSettings>> {
 
 export async function getBooks(): Promise<BookCard[]> {
   const books = await fetchPublished<BookCard[]>(BOOKS_QUERY, []);
-  return books.length ? books : placeholderBooks;
+  if (!books.length) return placeholderBooks;
+  // Until a cover is uploaded in the Studio, show the local one.
+  return books.map((b) => (b.cover?.asset ? b : { ...b, coverSrc: starterCover(b.slug) }));
 }
 
 export async function getAuthors(): Promise<{ pastor?: Author; wife?: Author }> {
@@ -51,13 +60,15 @@ export const DONATION_DEFAULTS = { minimum: 500 };
 /** Full book details; falls back to the matching placeholder while the Studio is empty. */
 export async function getBook(slug: string): Promise<BookDetail | null> {
   const book = await fetchPublished<BookDetail | null>(BOOK_QUERY, null, { slug });
-  if (book) return book;
+  if (book) return book.cover?.asset ? book : { ...book, coverSrc: starterCover(slug) };
   const ph = placeholderBooks.find((b) => b.slug === slug);
   if (!ph) return null;
+  const content = starterBookContent(slug);
   return {
     ...ph,
     language: "English",
-    highlights: ["Placeholder highlight one", "Placeholder highlight two", "Placeholder highlight three"],
+    description: content?.description,
+    highlights: content?.highlights,
     authorFull: placeholderAuthors.find((a) => a.name === ph.author?.name) ?? null,
   };
 }

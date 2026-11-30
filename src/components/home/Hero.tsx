@@ -44,7 +44,7 @@ export function Hero({ settings, featured }: { settings: NonNullable<SiteSetting
 
         {featured && (
           <Reveal delay={0.15}>
-            <BookMockup cover={featured.cover} title={featured.title} author={fullName(featured.author)} priority />
+            <BookMockup cover={featured.cover} coverSrc={featured.coverSrc} title={featured.title} author={fullName(featured.author)} priority />
             <p className="mt-6 text-center font-heading text-sm text-muted">
               Featured: <span className="text-brown">{featured.title}</span>
             </p>
