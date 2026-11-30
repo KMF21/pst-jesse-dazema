@@ -25,5 +25,5 @@ npm run dev                  # http://localhost:3000 — Studio at /studio
 
 ## Checks before pushing
 ```bash
-npx tsc --noEmit && npm run lint && npm run build
+npm run typecheck && npm run lint && npm run build
 ```
