@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getBook } from "@/lib/data";
+import { pdfResponse } from "@/lib/server/pdf-crypto";
 import { getBookFile } from "@/lib/server/private";
 
 /** Direct download for books marked "Free download" in the Studio. */
@@ -11,9 +12,6 @@ export async function GET(req: Request, { params }: RouteContext<"/api/download/
   const file = await getBookFile(slug);
   if (!file?.pdfUrl) return new Response("This book's file is not available yet.", { status: 503 });
 
-  const name = file.downloadName || `${slug}.pdf`;
-  return NextResponse.redirect(`${file.pdfUrl}?dl=${encodeURIComponent(name)}`, {
-    status: 302,
-    headers: { "Cache-Control": "no-store", "Referrer-Policy": "no-referrer" },
-  });
+  const response = await pdfResponse(file.pdfUrl, file.downloadName || `${slug}.pdf`);
+  return response ?? new Response("We couldn't prepare this file. Please try again later.", { status: 503 });
 }

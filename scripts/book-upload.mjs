@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /**
- * Upload a book PDF to the PRIVATE Sanity dataset and generate reader page images.
+ * Upload a book PDF (encrypted) and its reader page images to Sanity, as a private
+ * "library." record in the main dataset.
  *
  * Usage:
  *   npm run book:upload -- --file ./books/walking-in-faith.pdf --slug walking-in-faith --title "Walking in Faith"
@@ -13,13 +14,17 @@
  *   --width          Reader page width in px (default 1200)
  *   --out <dir>      Dry run: render pages into a local folder, upload nothing
  *
- * Needs SANITY_API_WRITE_TOKEN in .env.local (an Editor token).
+ * Needs in .env.local:
+ *   SANITY_API_WRITE_TOKEN  an Editor token
+ *   PDF_ENCRYPTION_KEY      32 random bytes, base64 (the same value must be set in Vercel)
+ *     generate one with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
  */
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { basename, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { createCanvas } from "@napi-rs/canvas";
 import { createClient } from "@sanity/client";
+import { createCipheriv, randomBytes } from "node:crypto";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 
 const require = createRequire(import.meta.url);
@@ -110,10 +115,31 @@ if (!token) {
   console.error("Missing SANITY_API_WRITE_TOKEN in .env.local");
   process.exit(1);
 }
+const encKey = Buffer.from(process.env.PDF_ENCRYPTION_KEY || "", "base64");
+if (encKey.length !== 32) {
+  console.error(
+    "Missing or invalid PDF_ENCRYPTION_KEY in .env.local (needs 32 random bytes, base64).\n" +
+      "Generate one with:  node -e \"console.log(require('crypto').randomBytes(32).toString('base64'))\"\n" +
+      "Add the same value to Vercel → Settings → Environment Variables.",
+  );
+  process.exit(1);
+}
+if (pdfBuffer.length > 4 * 1024 * 1024) {
+  console.error("This PDF is over 4 MB; the site's download function can send up to about 4 MB. Compress it first.");
+  process.exit(1);
+}
+
+/** AES-256-GCM. Layout: "JDPDF1" · IV(12) · tag(16) · ciphertext — see src/lib/server/pdf-crypto.ts */
+function encryptPdf(buf) {
+  const iv = randomBytes(12);
+  const c = createCipheriv("aes-256-gcm", encKey, iv);
+  const body = Buffer.concat([c.update(buf), c.final()]);
+  return Buffer.concat([Buffer.from("JDPDF1"), iv, c.getAuthTag(), body]);
+}
 
 const client = createClient({
   projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "hgkib95v",
-  dataset: process.env.NEXT_PUBLIC_SANITY_PRIVATE_DATASET || "library",
+  dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
   apiVersion: process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-01-01",
   token,
   useCdn: false,
@@ -121,10 +147,10 @@ const client = createClient({
 
 const downloadName = typeof opts["download-name"] === "string" ? opts["download-name"] : `${slug}.pdf`;
 
-console.log("⬆️  Uploading PDF…");
-const pdfAsset = await client.assets.upload("file", pdfBuffer, {
-  filename: downloadName,
-  contentType: "application/pdf",
+console.log("🔒 Encrypting and uploading PDF…");
+const pdfAsset = await client.assets.upload("file", encryptPdf(pdfBuffer), {
+  filename: `${slug}.bin`,
+  contentType: "application/octet-stream",
 });
 
 console.log("🖼️  Rendering and uploading reader pages…");
@@ -141,7 +167,7 @@ const pageAssets = await mapLimit(pageNumbers, 3, async (n) => {
 console.log("");
 
 await client.createOrReplace({
-  _id: `bookFile-${slug}`,
+  _id: `library.bookFile-${slug}`, // the dot keeps this record private
   _type: "bookFile",
   title: typeof opts.title === "string" ? opts.title : slug,
   bookSlug: slug,

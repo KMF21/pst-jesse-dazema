@@ -1,10 +1,10 @@
 import "server-only";
 import { createClient, type SanityClient } from "next-sanity";
-import { apiVersion, privateDataset, projectId } from "@/sanity/env";
+import { apiVersion, PRIVATE_FILTER, privateDataset, projectId } from "@/sanity/env";
 
 let cached: SanityClient | null = null;
 
-/** Server-only client for the private dataset. Returns null if the write token isn't configured. */
+/** Server-only client for the private library records. Returns null if the write token isn't configured. */
 export function privateClient(): SanityClient | null {
   const token = process.env.SANITY_API_WRITE_TOKEN;
   if (!token) return null;
@@ -33,7 +33,7 @@ export async function getBookFile(slug: string): Promise<BookFile | null> {
   const client = privateClient();
   if (!client) return null;
   return client.fetch<BookFile | null>(
-    `*[_type == "bookFile" && bookSlug == $slug][0]{
+    `*[_type == "bookFile" && ${PRIVATE_FILTER} && bookSlug == $slug][0]{
       _id, title, bookSlug, downloadName, pageCount,
       "pdfUrl": pdf.asset->url,
       "pages": pages[]{"url": asset->url, "width": asset->metadata.dimensions.width, "height": asset->metadata.dimensions.height}

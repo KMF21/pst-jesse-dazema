@@ -2,8 +2,9 @@ import { FileTextIcon, ReceiptIcon } from "lucide-react";
 import { defineArrayMember, defineField, defineType, type SchemaTypeDefinition } from "sanity";
 
 /**
- * Schemas for the PRIVATE dataset ("library").
- * Files here are only reachable through the website's server, which holds a token.
+ * Schemas for the private library records (book files and donations).
+ * They live in the main dataset under "library." IDs, which Sanity only returns with a token.
+ * Book PDFs are stored encrypted; only the website's server can decrypt them.
  */
 
 export const bookFile = defineType({
@@ -22,9 +23,9 @@ export const bookFile = defineType({
     }),
     defineField({
       name: "pdf",
-      title: "PDF",
+      title: "PDF (encrypted)",
       type: "file",
-      options: { accept: "application/pdf" },
+      description: "Uploaded encrypted by `pnpm book:upload`; don't replace it by hand.",
       validation: (r) => r.required(),
     }),
     defineField({

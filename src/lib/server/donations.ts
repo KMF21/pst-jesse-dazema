@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { DONATION_DEFAULTS, getBook } from "@/lib/data";
 import { privateClient } from "@/lib/server/private";
 import { verifyTransaction } from "@/lib/server/paystack";
+import { PRIVATE_FILTER, PRIVATE_PREFIX } from "@/sanity/env";
 
 export const DOWNLOAD_LIMIT = 3;
 export const DOWNLOAD_WINDOW_HOURS = 72;
@@ -31,7 +32,7 @@ export async function confirmDonation(reference: string): Promise<{ token: strin
   const client = privateClient();
   if (!client) return { error: "Donations are not configured yet." };
 
-  const id = `donation-${reference.replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const id = `${PRIVATE_PREFIX}donation-${reference.replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const existing = await client.fetch<{ token: string } | null>(`*[_id == $id][0]{token}`, { id });
   if (existing?.token) return { token: existing.token };
 
@@ -76,7 +77,7 @@ export async function getDonationByToken(token: string): Promise<Donation | null
   if (!client || !/^[\w-]{20,64}$/.test(token)) return null;
   // "token" is a reserved option name in @sanity/client, so the param is $downloadToken.
   return client.fetch<Donation | null>(
-    `*[_type == "donation" && token == $downloadToken][0]{
+    `*[_type == "donation" && ${PRIVATE_FILTER} && token == $downloadToken][0]{
     _id, _rev, reference, status, bookSlug, bookTitle, name, email, amount, token, downloadsLeft, expiresAt
   }`,
     { downloadToken: token },

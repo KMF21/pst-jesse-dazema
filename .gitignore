@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# book PDFs kept locally for `pnpm book:upload` (never commit them)
+/books/
