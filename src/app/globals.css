@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens — drawn from the approved references:
+ * warm cream backgrounds, orange accent, brown slab-serif headings, serif body.
+ */
+@theme {
+  --color-cream: #faf0e8;
+  --color-cream-light: #fcf8f4;
+  --color-paper: #ffffff;
+  --color-accent: #f28a1c;
+  --color-accent-dark: #d8740c;
+  --color-accent-soft: #fdeadb;
+  --color-brown: #5a4632;
+  --color-brown-light: #7a6650;
+  --color-ink: #2b2420;
+  --color-muted: #6f655d;
+  --color-line: #ecdfd4;
+
+  --font-heading: "Roboto Slab Variable", Georgia, serif;
+  --font-body: "Merriweather Variable", Georgia, serif;
+
+  --radius-card: 1rem;
+  --shadow-card: 0 8px 30px -12px rgb(90 70 50 / 0.18);
+  --shadow-float: 0 12px 40px -16px rgb(90 70 50 / 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--color-cream-light);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    color: var(--color-brown);
+    line-height: 1.2;
+    font-weight: 700;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+}

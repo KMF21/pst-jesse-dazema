@@ -1,0 +1,82 @@
+import { SettingsIcon } from "lucide-react";
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+export const siteSettings = defineType({
+  name: "siteSettings",
+  title: "Site settings",
+  type: "document",
+  icon: SettingsIcon,
+  groups: [
+    { name: "hero", title: "Homepage", default: true },
+    { name: "contact", title: "Contact" },
+    { name: "seo", title: "SEO" },
+  ],
+  fields: [
+    defineField({
+      name: "siteTitle",
+      type: "string",
+      initialValue: "Pst. Jesse Dazema",
+      group: "seo",
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: "seoDescription",
+      title: "Default description",
+      type: "text",
+      rows: 2,
+      group: "seo",
+      validation: (r) => r.max(160),
+    }),
+    defineField({
+      name: "ogImage",
+      title: "Default share image",
+      type: "image",
+      description: "1200 × 630. Used when a page has no image of its own.",
+      group: "seo",
+    }),
+    defineField({ name: "heroEyebrow", title: "Hero eyebrow", type: "string", group: "hero" }),
+    defineField({ name: "heroHeading", title: "Hero heading", type: "string", group: "hero" }),
+    defineField({ name: "heroText", title: "Hero text", type: "text", rows: 3, group: "hero" }),
+    defineField({
+      name: "themeScripture",
+      title: "Theme scripture / line",
+      type: "string",
+      description: "Optional line shown under the hero.",
+      group: "hero",
+    }),
+    defineField({
+      name: "stats",
+      type: "array",
+      of: [defineArrayMember({ type: "stat" })],
+      group: "hero",
+      validation: (r) => r.max(4),
+    }),
+    defineField({
+      name: "specialPoints",
+      title: "What makes these books special",
+      type: "array",
+      of: [defineArrayMember({ type: "featurePoint" })],
+      group: "hero",
+      validation: (r) => r.max(3),
+    }),
+    defineField({
+      name: "whatsappNumber",
+      title: "WhatsApp number",
+      type: "string",
+      description: "International format without + or spaces, e.g. 2348163910146. Contact form messages go here.",
+      initialValue: "2348163910146",
+      group: "contact",
+      validation: (r) => r.required().regex(/^\d{10,15}$/, { name: "digits only" }),
+    }),
+    defineField({ name: "email", type: "string", group: "contact" }),
+    defineField({ name: "location", type: "string", initialValue: "Jalingo, Taraba State, Nigeria", group: "contact" }),
+    defineField({ name: "youtubeChannelUrl", title: "YouTube channel", type: "url", group: "contact" }),
+    defineField({
+      name: "socials",
+      type: "array",
+      of: [defineArrayMember({ type: "socialLink" })],
+      group: "contact",
+    }),
+  ],
+  preview: { prepare: () => ({ title: "Site settings" }) },
+});
