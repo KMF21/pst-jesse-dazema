@@ -11,7 +11,7 @@
         "label": "Books"
       },
       {
-        "value": "—",
+        "value": "20+",
         "label": "Years in ministry"
       },
       {
@@ -53,10 +53,11 @@
       "role": "primary",
       "tagline": "State Pastor, Living Faith Church, Taraba State",
       "portrait": "public/images/jesse-dazema.jpg",
-      "shortBio": "Pst. Jesse Dazema is the State Pastor of Living Faith Church (Winners Chapel), Taraba State. A teacher of the Word with a deep burden for prayer, he is the author of Praying Everywhere, Daily Upbeat for Living and Knowing How Prayer Works.",
+      "shortBio": "Pst. Jesse Dazema is the State Pastor of Living Faith Church (Winners Chapel), Taraba State. A teacher of the Word with a deep burden for prayer, he has served in pastoral ministry for over two decades and is the author of Knowing How Prayer Works, Praying Everywhere and Daily Upbeat for Living.",
       "bio": [
-        "Pst. Jesse Dazema serves with Living Faith Church Worldwide (Winners Chapel) in Jalingo, Taraba State, Nigeria, where he leads services including the Covenant Day of Favour and Monthly Anointing Service and the Jalingo Healing and Deliverance Crusade.",
-        "A teacher of the Word with a deep burden for prayer, he is the author of devotional and prayer books including Praying Everywhere, Daily Upbeat for Living and Knowing How Prayer Works, which is also available in French. He is married to Dcns. Lucy Jesse Dazema."
+        "Pst. Jesse Dazema is the State Pastor of Living Faith Church Worldwide (Winners Chapel) in Taraba State, Nigeria, based in Jalingo, where he leads services including the Covenant Day of Favour, the Monthly Anointing Service and the Jalingo Healing and Deliverance Crusade.",
+        "He carries an assignment from the Lord to “put in a system like the original system, to run until He returns”. For over three decades he has witnessed first-hand the spread of the ongoing revival in Nigeria, and for over two decades he has served in church administration and pastoral duties under the leadership of his spiritual father and mentor, Bishop David Oyedepo. His postings have included Living Faith Church, Nkpolu, Port Harcourt; Living Faith Church, Bukuru-Jos; and Côte d’Ivoire, where he served as Resident and National Pastor.",
+        "A teacher of the Word with a deep burden for prayer, he is the author of Knowing How Prayer Works (also available in French as Comprendre Comment Fonctionne la Prière), Praying Everywhere and Daily Upbeat for Living. He is married to Dcns. Lucy Jesse Dazema, and they are blessed with three children."
       ],
       "infoGrid": [
         {
@@ -68,8 +69,8 @@
           "value": "State Pastor, Taraba"
         },
         {
-          "label": "Location",
-          "value": "Jalingo, Taraba State"
+          "label": "Ministry",
+          "value": "20+ years"
         },
         {
           "label": "Focus",
@@ -88,14 +89,31 @@
       "name": "Lucy Jesse Dazema",
       "honorific": "Dcns.",
       "role": "featured",
-      "tagline": "Deaconess · Author",
+      "tagline": "Deaconess · Author · Biochemist",
       "portrait": "public/images/lucy-dazema.jpg",
-      "shortBio": "Dcns. Lucy Jesse Dazema is a biochemist, minister in songs, teacher of the Gospel and author of Biblical Catalysts for Successful Living. She serves alongside her husband, Pst. Jesse Dazema, at Living Faith Church in Jalingo, Taraba State.",
+      "shortBio": "Dcns. Lucy Jesse Dazema is a biochemist, a minister in songs and a teacher of the Gospel, and the author of Biblical Catalysts for Successful Living. She serves alongside her husband, Pst. Jesse Dazema, at Living Faith Church in Jalingo, Taraba State.",
       "bio": [
-        "Dcns. Lucy Jesse Dazema is a biochemist, a wife, a mother, a minister in songs and a teacher of the Gospel of Jesus Christ. She serves alongside her husband, Pst. Jesse Dazema, at Living Faith Church in Jalingo, Taraba State, where the congregation fondly calls her \"Mummy.\"",
-        "In October 2026 she launched her book, Biblical Catalysts for Successful Living, and she continues to encourage believers through testimonies and teachings shared at church gatherings and online."
+        "Dcns. Lucy Jesse Dazema is a biochemist, a wife, a mother, a minister in songs and a teacher of the Gospel of Jesus Christ. She has served diligently and with grace beside her husband, Pst. Jesse Dazema, through his pastoral assignments, including Living Faith Church, Bukuru-Jos, under the leadership of their father and mentor, Bishop David Oyedepo. Today she serves alongside him at Living Faith Church in Jalingo, Taraba State, where the congregation fondly calls her \"Mummy.\"",
+        "In October 2026 she launched her book, Biblical Catalysts for Successful Living: thirteen biblical principles, drawn from her own journey through school, postgraduate studies in biochemistry, marriage and ministry, that move a life from struggle to success. She continues to encourage believers through testimonies and teachings shared at church gatherings and online."
       ],
-      "infoGrid": [],
+      "infoGrid": [
+        {
+          "label": "Church",
+          "value": "Living Faith Church (Winners Chapel)"
+        },
+        {
+          "label": "Role",
+          "value": "Deaconess"
+        },
+        {
+          "label": "Profession",
+          "value": "Biochemist"
+        },
+        {
+          "label": "Book",
+          "value": "Biblical Catalysts for Successful Living"
+        }
+      ],
       "socials": []
     }
   ],

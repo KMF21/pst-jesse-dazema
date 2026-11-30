@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /**
- * Brings the Books (and Dcns. Lucy's bio) in the Studio up to date with content/starter.json:
- * subtitle, year, page count, summary, "About the book", highlights and the cover image.
+ * Brings the Studio up to date with content/starter.json:
+ *  - Books: subtitle, year, page count, summary, "About the book", highlights and the cover image
+ *  - Both authors: tagline, short bio, full bio and info grid
+ *  - Site settings: the stats row
  * Creates any book that doesn't exist yet (e.g. Biblical Catalysts for Successful Living).
  *
  *   npm run books:sync -- --dry   → prints the changes, writes nothing
@@ -96,13 +98,33 @@ for (const b of starter.books) {
   }
 }
 
-// Dcns. Lucy's bio (adds "biochemist" and her book)
-const lucy = starter.authors.find((a) => a.slug === "lucy-jesse-dazema");
-if (lucy) {
-  const ref = dry && !token ? null : await client.fetch(`*[_type == "author" && slug.current == $slug][0]._id`, { slug: lucy.slug });
-  if (ref) {
-    log.push(`update ${ref}: shortBio, bio`);
-    if (!dry) await client.patch(ref).set({ shortBio: lucy.shortBio, bio: blocks(lucy.bio) }).commit();
+// Author bios (tagline, short bio, full bio, info grid) for both authors
+for (const au of starter.authors) {
+  const ref = dry && !token ? null : await client.fetch(`*[_type == "author" && slug.current == $slug][0]._id`, { slug: au.slug });
+  if (!ref) {
+    log.push(dry && !token ? `update author ${au.slug} (checked against the Studio when run with a token)` : `skip author ${au.slug} (not in the Studio yet; run npm run seed first)`);
+    continue;
+  }
+  const fields = {
+    tagline: au.tagline,
+    shortBio: au.shortBio,
+    bio: blocks(au.bio),
+    infoGrid: (au.infoGrid ?? []).map((x, i) => ({ _key: `f${i}`, _type: "fact", ...x })),
+  };
+  log.push(`update ${ref}: tagline, shortBio, bio, infoGrid`);
+  if (!dry) await client.patch(ref).set(fields).commit();
+}
+
+// Site stats (e.g. "Years in ministry")
+{
+  const stats = starter.settings.stats.map((x, i) => ({ _key: `st${i}`, _type: "stat", ...x }));
+  log.push("update siteSettings: stats");
+  if (!dry) {
+    try {
+      await client.patch("siteSettings").set({ stats }).commit();
+    } catch {
+      log.push("  (siteSettings not found; run npm run seed first)");
+    }
   }
 }
 
