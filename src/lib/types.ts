@@ -61,3 +61,15 @@ export type Message = {
 };
 
 export type Faq = { _id: string; question: string; answer: string };
+
+export type BookDetail = BookCard & {
+  language?: string;
+  description?: unknown[];
+  highlights?: string[];
+  specialPoints?: FeaturePoint[];
+  minimumDonation?: number;
+  suggestedDonation?: number;
+  quickAmounts?: number[];
+  relatedMessage?: Message | null;
+  authorFull?: Author | null;
+};

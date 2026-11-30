@@ -29,7 +29,7 @@ export default async function HomePage() {
           <SectionTitle
             eyebrow="The books"
             title="Read free. Give what you can."
-            intro="Read the opening chapters of any book online. To continue reading and download the full PDF, give a donation of any amount from ₦500."
+            intro="Every book can be read in full online, free. To download the PDF, give a donation of any amount from ₦500."
           />
           <BooksGrid books={books} />
         </div>

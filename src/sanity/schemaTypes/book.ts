@@ -9,7 +9,7 @@ export const book = defineType({
   groups: [
     { name: "details", title: "Details", default: true },
     { name: "content", title: "Content" },
-    { name: "reading", title: "Reading & download" },
+    { name: "reading", title: "Download" },
   ],
   fields: [
     // ── Details ─────────────────────────────────────────────
@@ -112,7 +112,7 @@ export const book = defineType({
       name: "isFree",
       title: "Free download",
       type: "boolean",
-      description: "Turn on to let anyone download without a donation.",
+      description: "Turn on to let anyone download the PDF without a donation. (Reading online is always free.)",
       initialValue: false,
       group: "reading",
     }),
@@ -147,24 +147,6 @@ export const book = defineType({
       initialValue: [1000, 2000, 5000],
       group: "reading",
       hidden: ({ document }) => Boolean(document?.isFree),
-    }),
-    defineField({
-      name: "previewEndPage",
-      title: "Free preview ends at page",
-      type: "number",
-      description: "Last page readers can view online before being asked to donate (end of chapter 2 or 3).",
-      group: "reading",
-      validation: (r) => r.min(1).integer(),
-    }),
-    defineField({
-      name: "fileKey",
-      title: "Private file key",
-      type: "string",
-      description:
-        "Set by the developer. Points to the PDF and page images in private storage — the PDF is never uploaded to Sanity.",
-      group: "reading",
-      readOnly: ({ currentUser }) =>
-        !currentUser?.roles.some((role) => role.name === "administrator"),
     }),
   ],
   orderings: [

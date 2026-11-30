@@ -45,3 +45,17 @@ export const FEATURED_MESSAGES_QUERY = defineQuery(`
 export const FAQS_QUERY = defineQuery(`
   *[_type == "faq"] | order(coalesce(order, 999) asc){ _id, question, answer }
 `);
+
+export const BOOK_QUERY = defineQuery(`
+  *[_type == "book" && slug.current == $slug][0]{
+    ${BOOK_CARD_FIELDS},
+    language, description, highlights,
+    specialPoints[]{icon, title, text},
+    minimumDonation, suggestedDonation, quickAmounts,
+    "relatedMessage": relatedMessage->{_id, title, youtubeUrl, preachedOn, scripture, description},
+    "authorFull": author->{
+      _id, name, honorific, role, tagline, shortBio, "slug": slug.current,
+      portrait{asset->{_id, url, metadata{lqip, dimensions}}, alt, hotspot, crop}
+    }
+  }
+`);

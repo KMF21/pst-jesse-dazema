@@ -1,8 +1,9 @@
 import { placeholderAuthors, placeholderBooks, placeholderFaqs, placeholderSettings } from "@/lib/placeholders";
-import type { Author, BookCard, Faq, Message, SiteSettings } from "@/lib/types";
+import type { Author, BookCard, BookDetail, Faq, Message, SiteSettings } from "@/lib/types";
 import { fetchPublished } from "@/sanity/live";
 import {
   AUTHORS_QUERY,
+  BOOK_QUERY,
   BOOKS_QUERY,
   FAQS_QUERY,
   FEATURED_MESSAGES_QUERY,
@@ -43,4 +44,20 @@ export async function getFeaturedMessages(): Promise<Message[]> {
 export async function getFaqs(): Promise<Faq[]> {
   const faqs = await fetchPublished<Faq[]>(FAQS_QUERY, []);
   return faqs.length ? faqs : placeholderFaqs;
+}
+
+export const DONATION_DEFAULTS = { minimum: 500, suggested: 2000, quick: [1000, 2000, 5000] };
+
+/** Full book details; falls back to the matching placeholder while the Studio is empty. */
+export async function getBook(slug: string): Promise<BookDetail | null> {
+  const book = await fetchPublished<BookDetail | null>(BOOK_QUERY, null, { slug });
+  if (book) return book;
+  const ph = placeholderBooks.find((b) => b.slug === slug);
+  if (!ph) return null;
+  return {
+    ...ph,
+    language: "English",
+    highlights: ["Placeholder highlight one", "Placeholder highlight two", "Placeholder highlight three"],
+    authorFull: placeholderAuthors.find((a) => a.name === ph.author?.name) ?? null,
+  };
 }

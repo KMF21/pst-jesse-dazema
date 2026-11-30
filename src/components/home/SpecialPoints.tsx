@@ -4,12 +4,12 @@ import { SectionTitle } from "@/components/ui/SectionTitle";
 import type { FeaturePoint } from "@/lib/types";
 
 /** "What makes these books special" — icon cards with the orange corner accent (reference A). */
-export function SpecialPoints({ points }: { points?: FeaturePoint[] }) {
+export function SpecialPoints({ points, title = "What makes these books special" }: { points?: FeaturePoint[]; title?: string }) {
   if (!points?.length) return null;
   return (
     <section className="bg-cream-light py-20 md:py-28">
       <div className="container-page">
-        <SectionTitle title="What makes these books special" />
+        <SectionTitle title={title} />
         <div className="grid gap-8 md:grid-cols-3">
           {points.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.08}>

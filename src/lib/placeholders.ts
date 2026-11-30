@@ -9,7 +9,7 @@ export const placeholderSettings: NonNullable<SiteSettings> = {
   heroEyebrow: "Author · Pastor · Teacher",
   heroHeading: "Words that build faith, families and leaders",
   heroText:
-    "Explore the books of Pst. Jesse Dazema and Dcns. Lucy Dazema. Read the opening chapters free, then download the full book with a donation of any amount from ₦500.",
+    "Explore the books of Pst. Jesse Dazema and Dcns. Lucy Dazema. Read every book free online, or download the PDF with a donation of any amount from ₦500.",
   stats: [
     { value: "4", label: "Books" },
     { value: "—", label: "Years in ministry" },
@@ -70,12 +70,12 @@ export const placeholderFaqs: Faq[] = [
   {
     _id: "faq-1",
     question: "Can I read a book without paying?",
-    answer: "Yes. The first chapters of every book can be read free on this site — no sign-up needed.",
+    answer: "Yes. Every book can be read in full, free, right here on the site — no sign-up needed.",
   },
   {
     _id: "faq-2",
     question: "How much do I need to give to download a book?",
-    answer: "Any amount you choose, from ₦500. Your donation supports the ministry and unlocks the full book to read online and download as a PDF.",
+    answer: "Any amount you choose, from ₦500. Your donation supports the ministry and gives you the PDF to keep and read offline.",
   },
   {
     _id: "faq-3",
@@ -85,6 +85,6 @@ export const placeholderFaqs: Faq[] = [
   {
     _id: "faq-4",
     question: "I lost my download link. What do I do?",
-    answer: "Your link is sent to the email you used when donating. You can also request it again from the book's page using the same email.",
+    answer: "After paying you land on your personal download page — bookmark it. You can download up to 3 times within 72 hours. If you run into trouble, contact us with your payment reference.",
   },
 ];

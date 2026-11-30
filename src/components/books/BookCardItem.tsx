@@ -43,7 +43,7 @@ export function BookCardItem({ book }: { book: BookCard }) {
 
       <div className="mt-6 flex flex-wrap gap-3">
         <ButtonLink href={`/read/${book.slug}`} variant="outline" className="px-5 py-2.5 text-sm">
-          Read preview
+          Read online
         </ButtonLink>
         <ButtonLink href={`/books/${book.slug}#donate`} className="px-5 py-2.5 text-sm">
           {book.isFree ? "Free download" : "Donate & download"}
