@@ -9,7 +9,7 @@ import { LiteYouTube } from "@/components/home/LiteYouTube";
 import { SpecialPoints } from "@/components/home/SpecialPoints";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { DONATION_DEFAULTS, getBook, getBooks } from "@/lib/data";
+import { getBook, getBooks } from "@/lib/data";
 import { fullName, youtubeId } from "@/lib/utils";
 import { urlFor } from "@/sanity/image";
 
@@ -145,7 +145,7 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             <p className="font-heading text-sm font-semibold tracking-[0.18em] text-accent uppercase">Keep a copy</p>
             <h2 className="mt-2 text-3xl md:text-4xl">{book.isFree ? "Download the PDF" : "Give what you can, download the PDF"}</h2>
             <p className="mt-4 text-muted">
-              Reading online is always free. {book.isFree ? "" : "A donation of any amount supports the ministry and lets you keep the book to read offline, on any device."}
+              Reading online is always free. {book.isFree ? "" : "A voluntary donation supports the ministry and lets you keep the book to read offline, on any device."}
             </p>
             <ButtonLink href={`/read/${book.slug}`} variant="outline" className="mt-6">
               Or read it online now
@@ -155,9 +155,6 @@ export default async function BookPage({ params }: PageProps<"/books/[slug]">) {
             slug={book.slug}
             title={book.title}
             isFree={book.isFree}
-            minimum={book.minimumDonation ?? DONATION_DEFAULTS.minimum}
-            suggested={book.suggestedDonation ?? DONATION_DEFAULTS.suggested}
-            quickAmounts={book.quickAmounts?.length ? book.quickAmounts : DONATION_DEFAULTS.quick}
           />
         </div>
       </section>

@@ -11,7 +11,7 @@ export default function TermsPage() {
 
       <h2>Donations</h2>
       <ul>
-        <li>Downloading a book&apos;s PDF requires a voluntary donation of any amount, from the minimum shown on the book&apos;s page.</li>
+        <li>Downloading a book&apos;s PDF requires a voluntary donation of an amount you choose.</li>
         <li>Donations support the ministry and are voluntary gifts. They are not refundable, except where a payment was taken in error.</li>
         <li>Payments are processed securely by Paystack.</li>
       </ul>

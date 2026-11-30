@@ -34,7 +34,7 @@ export async function startDonation(input: { slug: string; name: string; email: 
 
   const minimum = book.minimumDonation ?? DONATION_DEFAULTS.minimum;
   if (!Number.isFinite(amount) || amount < minimum) {
-    return { ok: false, error: `The minimum donation is ₦${minimum.toLocaleString()}.` };
+    return { ok: false, error: `Please enter at least ₦${minimum.toLocaleString()} to download this book.` };
   }
   if (amount > 10_000_000) return { ok: false, error: "Please enter a smaller amount." };
 

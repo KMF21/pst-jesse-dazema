@@ -68,8 +68,6 @@ export type BookDetail = BookCard & {
   highlights?: string[];
   specialPoints?: FeaturePoint[];
   minimumDonation?: number;
-  suggestedDonation?: number;
-  quickAmounts?: number[];
   relatedMessage?: Message | null;
   authorFull?: Author | null;
 };

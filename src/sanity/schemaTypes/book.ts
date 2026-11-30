@@ -120,33 +120,11 @@ export const book = defineType({
       name: "minimumDonation",
       title: "Minimum donation (₦)",
       type: "number",
+      description: "Not shown to visitors. Only mentioned if someone tries to give less.",
       initialValue: 500,
       group: "reading",
       hidden: ({ document }) => Boolean(document?.isFree),
       validation: (r) => r.min(100).integer(),
-    }),
-    defineField({
-      name: "suggestedDonation",
-      title: "Suggested donation (₦)",
-      type: "number",
-      description: "Pre-filled amount the reader sees first.",
-      initialValue: 2000,
-      group: "reading",
-      hidden: ({ document }) => Boolean(document?.isFree),
-      validation: (r) =>
-        r.integer().custom((value, ctx) => {
-          const min = (ctx.document?.minimumDonation as number | undefined) ?? 500;
-          return value === undefined || value >= min || "Must be at least the minimum donation";
-        }),
-    }),
-    defineField({
-      name: "quickAmounts",
-      title: "Quick-pick amounts (₦)",
-      type: "array",
-      of: [defineArrayMember({ type: "number" })],
-      initialValue: [1000, 2000, 5000],
-      group: "reading",
-      hidden: ({ document }) => Boolean(document?.isFree),
     }),
   ],
   orderings: [

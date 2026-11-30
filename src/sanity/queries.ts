@@ -51,7 +51,7 @@ export const BOOK_QUERY = defineQuery(`
     ${BOOK_CARD_FIELDS},
     language, description, highlights,
     specialPoints[]{icon, title, text},
-    minimumDonation, suggestedDonation, quickAmounts,
+    minimumDonation,
     "relatedMessage": relatedMessage->{_id, title, youtubeUrl, preachedOn, scripture, description},
     "authorFull": author->{
       _id, name, honorific, role, tagline, shortBio, "slug": slug.current,

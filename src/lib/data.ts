@@ -46,7 +46,7 @@ export async function getFaqs(): Promise<Faq[]> {
   return faqs.length ? faqs : placeholderFaqs;
 }
 
-export const DONATION_DEFAULTS = { minimum: 500, suggested: 2000, quick: [1000, 2000, 5000] };
+export const DONATION_DEFAULTS = { minimum: 500 };
 
 /** Full book details; falls back to the matching placeholder while the Studio is empty. */
 export async function getBook(slug: string): Promise<BookDetail | null> {

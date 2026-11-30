@@ -34,7 +34,7 @@ function Portrait({ author, className }: { author: Author; className?: string })
         {signature ? (
           <Image src={signature} alt={`${fullName(author)} signature`} width={160} height={50} className="h-10 w-auto" />
         ) : (
-          <span className="font-heading text-lg text-brown italic">{fullName(author)}</span>
+          <span className="font-heading text-lg whitespace-nowrap text-brown italic">{fullName(author)}</span>
         )}
       </div>
     </div>
