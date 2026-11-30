@@ -6,7 +6,7 @@ export const apiVersion = process.env.NEXT_PUBLIC_SANITY_API_VERSION || "2025-01
 export const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-export const fallbackWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348163910146";
+export const fallbackWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "2348062103366";
 
 /** Private dataset holding PDFs, reader page images and donation records. */
 export const privateDataset = process.env.NEXT_PUBLIC_SANITY_PRIVATE_DATASET || "library";
