@@ -12,7 +12,7 @@ export function Contact({ settings }: { settings: NonNullable<SiteSettings> }) {
           <p className="font-heading text-sm font-semibold tracking-[0.18em] text-ink uppercase">Contact</p>
           <h2 className="mt-3 text-3xl md:text-[2.6rem]">Invitations, enquiries and prayer requests</h2>
           <p className="mt-5 text-lg text-muted">
-            To invite Pst. Jesse Dazema to minister, ask about the books or share a prayer request, send a message.
+            To invite Jesse Dazema to minister, ask about the books or share a prayer request, send a message.
           </p>
           <ul className="mt-8 flex flex-col gap-4">
             {wa && (

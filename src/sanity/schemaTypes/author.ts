@@ -24,7 +24,7 @@ export const author = defineType({
       name: "honorific",
       title: "Title / honorific",
       type: "string",
-      description: "Shown before the name, e.g. Pst. or Dcns.",
+      description: "Optional. Shown before the name (leave empty for none).",
       group: "profile",
     }),
     defineField({

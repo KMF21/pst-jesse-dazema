@@ -9,13 +9,13 @@ import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
-  const title = s.siteTitle || "Pst. Jesse Dazema";
+  const title = s.siteTitle || "Jesse Dazema";
   return {
     metadataBase: new URL(siteUrl),
     title: { default: title, template: `%s · ${title}` },
     description:
       s.seoDescription ||
-      "Books and messages by Pst. Jesse Dazema and Dcns. Lucy Dazema. Read the opening chapters free and download the full books with a donation.",
+      "Books and messages by Jesse Dazema and Lucy Jesse Dazema. Read every book free online, or keep the PDF with a voluntary donation.",
     openGraph: { type: "website", siteName: title, images: [DEFAULT_OG_IMAGE] },
     twitter: { card: "summary_large_image", images: [DEFAULT_OG_IMAGE.url] },
   };
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function SiteLayout({ children }: LayoutProps<"/">) {
   const settings = await getSettings();
-  const brand = settings.siteTitle || "Pst. Jesse Dazema";
+  const brand = settings.siteTitle || "Jesse Dazema";
 
   return (
     <>

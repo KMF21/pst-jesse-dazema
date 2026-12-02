@@ -5,7 +5,7 @@ import { BookCardItem } from "@/components/books/BookCardItem";
 import type { BookCard } from "@/lib/types";
 import { cn, fullName } from "@/lib/utils";
 
-/** Books grid with an author filter, so Dcns. Lucy Dazema's books get equal billing. */
+/** Books grid with an author filter, so Lucy Jesse Dazema's books get equal billing. */
 export function BooksGrid({ books }: { books: BookCard[] }) {
   const authors = useMemo(() => {
     const seen = new Map<string, string>();

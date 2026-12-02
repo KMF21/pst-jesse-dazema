@@ -12,7 +12,7 @@ export function Messages({ messages, channelUrl }: { messages: Message[]; channe
         <SectionTitle
           eyebrow="Watch"
           title="Recommended messages"
-          intro="A few messages selected by Pst. Jesse Dazema."
+          intro="A few messages selected by Jesse Dazema."
         />
 
         {messages.length ? (

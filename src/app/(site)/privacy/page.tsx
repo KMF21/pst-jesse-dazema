@@ -7,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" updated="30 November 2026">
       <p>
-        This website belongs to the ministry of Pst. Jesse Dazema. We respect your privacy and handle personal data in line
+        This website belongs to the ministry of Jesse Dazema. We respect your privacy and handle personal data in line
         with the Nigeria Data Protection Act 2023.
       </p>
 

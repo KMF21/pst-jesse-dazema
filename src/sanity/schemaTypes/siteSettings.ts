@@ -15,7 +15,7 @@ export const siteSettings = defineType({
     defineField({
       name: "siteTitle",
       type: "string",
-      initialValue: "Pst. Jesse Dazema",
+      initialValue: "Jesse Dazema",
       group: "seo",
       validation: (r) => r.required(),
     }),
@@ -69,7 +69,7 @@ export const siteSettings = defineType({
       validation: (r) => r.required().regex(/^\d{10,15}$/, { name: "digits only" }),
     }),
     defineField({ name: "email", type: "string", group: "contact" }),
-    defineField({ name: "location", type: "string", initialValue: "Jalingo, Taraba State, Nigeria", group: "contact" }),
+    defineField({ name: "location", type: "string", initialValue: "Nigeria", group: "contact" }),
     defineField({ name: "youtubeChannelUrl", title: "YouTube channel", type: "url", group: "contact" }),
     defineField({
       name: "socials",

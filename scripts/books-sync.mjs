@@ -2,8 +2,8 @@
 /**
  * Brings the Studio up to date with content/starter.json:
  *  - Books: subtitle, year, page count, summary, "About the book", highlights and the cover image
- *  - Both authors: tagline, short bio, full bio and info grid
- *  - Site settings: the stats row
+ *  - Both authors: title (removed when empty), tagline, short bio, full bio and info grid
+ *  - Site settings: stats, site title, SEO description, homepage hero text and location
  * Creates any book that doesn't exist yet (e.g. Biblical Catalysts for Successful Living).
  *
  *   npm run books:sync -- --dry   → prints the changes, writes nothing
@@ -111,17 +111,29 @@ for (const au of starter.authors) {
     bio: blocks(au.bio),
     infoGrid: (au.infoGrid ?? []).map((x, i) => ({ _key: `f${i}`, _type: "fact", ...x })),
   };
-  log.push(`update ${ref}: tagline, shortBio, bio, infoGrid`);
-  if (!dry) await client.patch(ref).set(fields).commit();
+  log.push(`update ${ref}: tagline, shortBio, bio, infoGrid${au.honorific ? ", honorific" : ", remove honorific"}`);
+  if (!dry) {
+    const patch = client.patch(ref).set(au.honorific ? { ...fields, honorific: au.honorific } : fields);
+    await (au.honorific ? patch : patch.unset(["honorific"])).commit();
+  }
 }
 
 // Site stats (e.g. "Years in ministry")
 {
-  const stats = starter.settings.stats.map((x, i) => ({ _key: `st${i}`, _type: "stat", ...x }));
-  log.push("update siteSettings: stats");
+  const st = starter.settings;
+  const stats = st.stats.map((x, i) => ({ _key: `st${i}`, _type: "stat", ...x }));
+  const settings = {
+    stats,
+    siteTitle: st.siteTitle,
+    seoDescription: st.seoDescription,
+    heroEyebrow: st.heroEyebrow,
+    heroText: st.heroText,
+    location: st.location,
+  };
+  log.push("update siteSettings: stats, site title, SEO description, hero text, location");
   if (!dry) {
     try {
-      await client.patch("siteSettings").set({ stats }).commit();
+      await client.patch("siteSettings").set(settings).commit();
     } catch {
       log.push("  (siteSettings not found; run npm run seed first)");
     }
